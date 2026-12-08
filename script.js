@@ -13,16 +13,18 @@ if(work){
   const decks=[...work.querySelectorAll('.deck')],stage=work.querySelector('.wstage'),B=document.body;
   const dots=document.createElement('div');dots.className='dots';decks.forEach(()=>dots.append(document.createElement('i')));stage.append(dots);
   const ctl=document.createElement('div');ctl.className='ctl';ctl.innerHTML='<span>Press Esc to go back</span><button>Close film</button>';
-  const hot=document.createElement('div');hot.className='hot';const shield=document.createElement('div');shield.className='shield';B.append(hot,shield,ctl);
-  ['mousemove','mousedown','touchstart'].forEach(ev=>shield.addEventListener(ev,()=>wake()));
-  let hideT,idleT,rest=0;
-  const wake=()=>{B.classList.remove('idle');clearTimeout(idleT);if(B.classList.contains('watching'))idleT=setTimeout(()=>B.classList.add('idle'),2000)};
-  addEventListener('mousemove',wake);
-  const showCtl=()=>{wake();ctl.classList.add('show');clearTimeout(hideT);hideT=setTimeout(()=>ctl.classList.remove('show'),1800)};
-  const stop=d=>{if(!d.classList.contains('playing'))return;d.classList.remove('playing');const x=d.querySelector('iframe');if(x)x.remove();B.classList.remove('watching','idle');ctl.classList.remove('show')};
+  const hot=document.createElement('div');hot.className='hot';B.append(hot,ctl);B.tabIndex=-1;
+  let hideT,rest=0;
+  const showCtl=()=>{ctl.classList.add('show');clearTimeout(hideT);hideT=setTimeout(()=>ctl.classList.remove('show'),1800)};
+  const stop=d=>{if(!d.classList.contains('playing'))return;d.classList.remove('playing');const x=d.querySelector('iframe');if(x)x.remove();B.classList.remove('watching');ctl.classList.remove('show')};
   const stopAll=()=>decks.forEach(stop);
   hot.addEventListener('mousemove',showCtl);hot.addEventListener('touchstart',showCtl);ctl.querySelector('button').onclick=stopAll;
   addEventListener('keydown',e=>{if(e.key==='Escape')stopAll()});
+  // keep keyboard focus on the page (not inside the video) so Esc always works, including after returning from another app
+  const grab=()=>{if(B.classList.contains('watching'))B.focus({preventScroll:true})};
+  addEventListener('blur',()=>setTimeout(grab,50));
+  addEventListener('focus',()=>{if(B.classList.contains('watching')){grab();showCtl()}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&B.classList.contains('watching')){grab();showCtl()}});
   decks.forEach(d=>{
     const f=d.querySelector('.frame'),id=d.dataset.yt,ok=id&&!id.startsWith('VIDEO'),th=[...d.querySelectorAll('.stills .ph')];
     const A=new Image(),C=new Image();[A,C].forEach(x=>{x.className='bg';x.alt='';f.prepend(x)});A.classList.add('on');

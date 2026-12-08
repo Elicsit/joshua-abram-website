@@ -117,15 +117,12 @@ body.tlpage{background:var(--cream)}
 .nav,.dots{transition:opacity .6s}
 body.watching{overflow:hidden}
 body.watching .nav,body.watching .dots{opacity:0;pointer-events:none}
-.hot{display:none;position:fixed;top:0;left:0;right:0;height:120px;z-index:20}
+.hot{display:none;position:fixed;top:0;left:0;width:180px;height:70px;z-index:20}
 body.watching .hot{display:block}
 .ctl{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:21;display:flex;gap:16px;align-items:center;background:rgba(0,0,0,.7);color:#fff;padding:10px 14px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .8s ease}
 .ctl.show{opacity:1;pointer-events:auto;transition:opacity .3s}
 .ctl button{font:600 11px var(--f);text-transform:uppercase;padding:8px 12px;background:#fff;border:0;cursor:pointer}
 body:not(.watching) .ctl{display:none}
-body.watching.idle,body.watching.idle *{cursor:none!important}
-.shield{display:none;position:fixed;inset:0 0 90px 0;z-index:19}
-body.watching.idle .shield{display:block;cursor:none}
 
 /* poster is 9:16; dynamic viewport height so mobile browser bars don't cut the layout */
 .wstage,.stage{height:100dvh}.slide{min-height:100dvh}
@@ -148,3 +145,4 @@ body.paged{overflow:hidden;overscroll-behavior:none}
  .tlpage.over .txt,.tlpage.side .txt{left:6vw;right:6vw;top:auto;bottom:5vh;width:auto;transform:none;color:var(--ink)}
  .tlpage .txt h3{font-size:24px}
 }
+body:focus{outline:none}
