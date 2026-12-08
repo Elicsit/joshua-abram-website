@@ -1,9 +1,9 @@
-:root{--ink:#111;--paper:#f6f5f2;--alt:#e9e8e4;--accent:#c17a2b;--f:'Inter',system-ui,Helvetica,Arial,sans-serif}
+:root{--ink:#111;--paper:#f6f5f2;--alt:#e9e8e4;--accent:#c17a2b;--cream:#f7f1d9;--sun:#f4e264;--cw:200px;--f:'Inter',system-ui,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;margin:0}
 body{font:400 14px/1.5 var(--f);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .nav{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;padding:18px 32px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;z-index:10;background:rgba(246,245,242,.88);backdrop-filter:blur(10px)}
-.wp .nav,.tlpage .nav{background:none}
+.wp .nav,.tlpage .nav{background:none;backdrop-filter:none}
 .nav div{display:flex;gap:28px}
 .nav a.on{text-decoration:underline;text-underline-offset:4px}
 a:focus-visible,button:focus-visible,.frame:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -26,7 +26,8 @@ h1,h2{font-weight:500;letter-spacing:-.04em;line-height:.95}
 .frame.playing::after{display:none}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* timeline */
-body.tlpage{background:#f6f1d9}
+body.tlpage{background:var(--cream)}
+.tlpage .stage{background:var(--cream)}
 .tl{height:calc(var(--n,4)*90vh + 100vh)}
 .entry{position:absolute;inset:0;opacity:0;transition:opacity .6s}
 .entry.on{opacity:1}
@@ -37,7 +38,6 @@ body.tlpage{background:#f6f1d9}
 .over .txt{right:4vw;bottom:8vh;width:min(34vw,420px);color:#fff}
 .side .pic{--end:62vw}
 .side .txt{left:68vw;top:50%;transform:translateY(-50%);width:26vw}
-.cam{position:absolute;z-index:2;left:2vw;top:calc(50% - 72px);width:150px;height:220px}
 .tgl{position:fixed;left:16px;bottom:16px;z-index:10;font:11px var(--f);padding:8px 12px;border:1px solid #000;background:none;cursor:pointer}
 @media(max-width:800px){
  .nav{padding:14px 18px}.two,.row{grid-template-columns:1fr}.row span:last-child{text-align:left}.meta{flex-wrap:wrap}
@@ -66,7 +66,7 @@ body.tlpage{background:#f6f1d9}
 .row:hover{background:var(--ink);color:var(--paper)}
 .link{display:inline-block;margin-top:28px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid currentColor;padding-bottom:6px}
 /* timeline image cone */
-.pic{position:absolute;inset:0;--end:100%;clip-path:polygon(calc(2vw + 122px) 50%,var(--end) 0,var(--end) 100%);background:#f2e263}
+.pic{position:absolute;inset:0;--end:100%;clip-path:polygon(calc(2vw + var(--cw)*.92) 50%,var(--end) 0,var(--end) 100%);background:var(--sun)}
 .over .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),transparent 60%)}
 
 /* films page. Two layouts, toggled by body class: .cinema (full-screen still, text over) or colour deck */
@@ -96,3 +96,18 @@ body.tlpage{background:#f6f1d9}
  .info,.poster,.frame,.stills{grid-column:1;grid-row:auto}.frame{aspect-ratio:16/9}.poster{display:none}
  .cinema .frame{aspect-ratio:auto}.cinema .stills{display:none}.cinema .info{width:auto;right:20px;left:20px}
 }
+
+.cam{position:absolute;z-index:2;left:2vw;top:calc(50% - var(--cw)*.16);width:var(--cw);height:auto;mix-blend-mode:multiply}
+@media(max-width:800px){.tlpage{--cw:130px}}
+/* films: actions, active thumb, player close, scroll dots */
+.acts{display:flex;gap:20px;align-items:center;margin-top:20px;pointer-events:auto}
+.watch{font:600 12px var(--f);text-transform:uppercase;letter-spacing:.05em;padding:14px 26px;background:#fff;color:#111;border:0;cursor:pointer}
+.yt{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid currentColor;padding-bottom:4px}
+.stills .ph{outline:2px solid transparent;outline-offset:2px}.stills .ph.act{outline-color:#fff}
+.poster{cursor:pointer}
+.close{display:none;position:absolute;z-index:3;right:32px;top:84px;font:600 11px var(--f);text-transform:uppercase;padding:10px 16px;background:#fff;border:0;cursor:pointer}
+.deck.playing .close{display:block}
+.deck.playing::before,.deck.playing::after{opacity:0}
+.deck.playing .info,.deck.playing .poster,.deck.playing .stills{opacity:0;pointer-events:none}
+.dots{position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:5;display:grid;gap:8px}
+.dots i{width:3px;height:22px;background:rgba(255,255,255,.4)}.dots i.on{background:#fff}
