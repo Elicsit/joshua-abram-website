@@ -53,12 +53,12 @@ const SITE = {
      youtube = the part after v= in the video link.
      Optional: colour: "#hex" to override the automatic colour. */
   films: [
-    { title: "Film title 1", role: "Director", year: "2026", meta: "Production company<br>2026, short film",
-      desc: "One or two lines about the film: the idea, his role, where it screened.", youtube: "N5aTsVL05cg" },
-    { title: "Film title 2", role: "Cinematographer", year: "2025", meta: "Production company<br>2025, short film",
-      desc: "One or two lines about the film: the idea, his role, where it screened.", youtube: "RCric8o3CtY" },
-    { title: "Film title 3", role: "Editor", year: "2025", meta: "Production company<br>2025, short film",
-      desc: "One or two lines about the film: the idea, his role, where it screened.", youtube: "Ga9CwCGMDfo" },
+    { title: "Knight to F3", role: "Writer, Director, Editor", year: "2026", meta: "Ready Aim Fire Media<br>2026, short film",
+      desc: "In this quirky little world, The Man Wearing Black has to defeat a mysterious white-clothed man at the game of chess, in order to be the greatest player of the sport.", youtube: "N5aTsVL05cg" },
+    { title: "Rapid Eye Ninja Movement", role: "Writer, Director, Editor", year: "2026", meta: "Ready Aim Fire Media<br>2025, short film",
+      desc: "Kelly has a dream about ninjas.", youtube: "RCric8o3CtY" },
+    { title: "A Chicken Dilemma", role: "Writer, Director, Editor", year: "2026", meta: "Ready Aim Fire Media<br>2025, short film",
+      desc: "When a missing chicken sparks an all-out feud between two friends, things quickly spiral out of control.", youtube: "Ga9CwCGMDfo" },
   ],
 
   /* TIMELINE PAGE, in order. Add or remove entries freely.
