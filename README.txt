@@ -5,3 +5,5 @@ EDITING THE SITE
 
 ADDING A FILM: copy a { ... } block in the films list in content.js and edit it. Film images are found by position:
 images/film1-main.jpg, film1-poster.jpg, film1-still1.jpg ... still6.jpg (film 2 uses film2-..., and so on). Missing stills are skipped.
+
+test
