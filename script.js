@@ -14,9 +14,11 @@ if(work){
   const dots=document.createElement('div');dots.className='dots';decks.forEach(()=>dots.append(document.createElement('i')));stage.append(dots);
   const ctl=document.createElement('div');ctl.className='ctl';ctl.innerHTML='<span>Press Esc to go back</span><button>Close film</button>';
   const hot=document.createElement('div');hot.className='hot';B.append(hot,ctl);
-  let hideT,rest=0;
-  const showCtl=()=>{ctl.classList.add('show');clearTimeout(hideT);hideT=setTimeout(()=>ctl.classList.remove('show'),3000)};
-  const stop=d=>{if(!d.classList.contains('playing'))return;d.classList.remove('playing');const x=d.querySelector('iframe');if(x)x.remove();B.classList.remove('watching');ctl.classList.remove('show')};
+  let hideT,idleT,rest=0;
+  const wake=()=>{B.classList.remove('idle');clearTimeout(idleT);if(B.classList.contains('watching'))idleT=setTimeout(()=>B.classList.add('idle'),2000)};
+  addEventListener('mousemove',wake);
+  const showCtl=()=>{wake();ctl.classList.add('show');clearTimeout(hideT);hideT=setTimeout(()=>ctl.classList.remove('show'),1800)};
+  const stop=d=>{if(!d.classList.contains('playing'))return;d.classList.remove('playing');const x=d.querySelector('iframe');if(x)x.remove();B.classList.remove('watching','idle');ctl.classList.remove('show')};
   const stopAll=()=>decks.forEach(stop);
   hot.addEventListener('mousemove',showCtl);hot.addEventListener('touchstart',showCtl);ctl.querySelector('button').onclick=stopAll;
   addEventListener('keydown',e=>{if(e.key==='Escape')stopAll()});
@@ -37,7 +39,7 @@ if(work){
       const x=document.createElement('iframe');x.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';x.allow='autoplay; encrypted-media; fullscreen';x.allowFullscreen=true;x.title='Film';f.append(x);showCtl()};
     d.querySelectorAll('.watch,.poster,.frame').forEach(e=>e.addEventListener('click',play));
   });
-  setInterval(()=>{if(rest){rest=0;return}const d=decks.find(x=>x.classList.contains('on'));if(d&&!d.classList.contains('playing'))d._next()},6000);
+  setInterval(()=>{if(rest){rest=0;return}const d=decks.find(x=>x.classList.contains('on'));if(d&&!d.classList.contains('playing'))d._next()},4000);
   scrub(work,decks,stop,k=>[...dots.children].forEach((e,i)=>e.classList.toggle('on',i===k)));
 }
 // TIMELINE
