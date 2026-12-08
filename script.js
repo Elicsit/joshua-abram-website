@@ -7,25 +7,37 @@ function scrub(box,items,off,on){
   };
   addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 }
-// FILMS: scroll changes the film. Thumbnails swap the big still; Watch / poster / still plays the YouTube film in place
+// FILMS: scroll changes the film. Stills crossfade slowly on their own (thumbnails jump to one). Watch plays the YouTube film full screen
 const work=document.querySelector('.work');
 if(work){
-  const decks=[...work.querySelectorAll('.deck')],stage=work.querySelector('.wstage');
+  const decks=[...work.querySelectorAll('.deck')],stage=work.querySelector('.wstage'),B=document.body;
   const dots=document.createElement('div');dots.className='dots';decks.forEach(()=>dots.append(document.createElement('i')));stage.append(dots);
-  const stop=d=>{const f=d.querySelector('.frame');if(d.classList.contains('playing')){d.classList.remove('playing');f.innerHTML=f._h}};
+  const ctl=document.createElement('div');ctl.className='ctl';ctl.innerHTML='<span>Press Esc to go back</span><button>Close film</button>';
+  const hot=document.createElement('div');hot.className='hot';B.append(hot,ctl);
+  let hideT,rest=0;
+  const showCtl=()=>{ctl.classList.add('show');clearTimeout(hideT);hideT=setTimeout(()=>ctl.classList.remove('show'),3000)};
+  const stop=d=>{if(!d.classList.contains('playing'))return;d.classList.remove('playing');const x=d.querySelector('iframe');if(x)x.remove();B.classList.remove('watching');ctl.classList.remove('show')};
+  const stopAll=()=>decks.forEach(stop);
+  hot.addEventListener('mousemove',showCtl);hot.addEventListener('touchstart',showCtl);ctl.querySelector('button').onclick=stopAll;
+  addEventListener('keydown',e=>{if(e.key==='Escape')stopAll()});
   decks.forEach(d=>{
     const f=d.querySelector('.frame'),id=d.dataset.yt,ok=id&&!id.startsWith('VIDEO'),th=[...d.querySelectorAll('.stills .ph')];
+    const A=new Image(),C=new Image();[A,C].forEach(x=>{x.className='bg';x.alt='';f.prepend(x)});A.classList.add('on');
+    const live=()=>th.filter(t=>t.isConnected&&t.querySelector('img'));
+    let cur=0;
+    const show=i=>{const L=live();if(!L.length)return;cur=(i+L.length)%L.length;const s=L[cur].querySelector('img').src,on=f.querySelector('.bg.on'),inc=on===A?C:A;
+      th.forEach(x=>x.classList.toggle('act',x===L[cur]));
+      if(inc.src===s){inc.classList.add('on');on.classList.remove('on')}else{inc.onload=()=>{inc.classList.add('on');on.classList.remove('on')};inc.src=s}};
+    d._next=()=>show(cur+1);
+    th.forEach(t=>t.addEventListener('click',()=>{if(d.classList.contains('playing'))return;show(live().indexOf(t));rest=1}));
+    const first=th[0]&&th[0].querySelector('img');if(first)A.src=first.src;
+    addEventListener('load',()=>show(0));
     d.querySelector('.yt').href='https://www.youtube.com/watch?v='+id;
-    th.forEach(t=>t.addEventListener('click',()=>{
-      const a=t.querySelector('img');if(!a||d.classList.contains('playing'))return;
-      let b=f.querySelector('img');if(!b){b=new Image();b.alt='';f.prepend(b)}
-      b.src=a.src;th.forEach(x=>x.classList.toggle('act',x===t));
-    }));
-    const play=()=>{if(!ok||d.classList.contains('playing'))return;f._h=f.innerHTML;d.classList.add('playing');
-      f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Film"></iframe>'};
+    const play=()=>{if(!ok||d.classList.contains('playing'))return;d.classList.add('playing');B.classList.add('watching');
+      const x=document.createElement('iframe');x.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';x.allow='autoplay; encrypted-media; fullscreen';x.allowFullscreen=true;x.title='Film';f.append(x);showCtl()};
     d.querySelectorAll('.watch,.poster,.frame').forEach(e=>e.addEventListener('click',play));
-    d.querySelector('.close').onclick=()=>stop(d);
   });
+  setInterval(()=>{if(rest){rest=0;return}const d=decks.find(x=>x.classList.contains('on'));if(d&&!d.classList.contains('playing'))d._next()},6000);
   scrub(work,decks,stop,k=>[...dots.children].forEach((e,i)=>e.classList.toggle('on',i===k)));
 }
 // TIMELINE

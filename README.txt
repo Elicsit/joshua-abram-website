@@ -1,6 +1,7 @@
-Put your photos in the images folder using these names (jpg). Missing files just show a grey box.
-hero.jpg, portrait.jpg                      landing page
-film1-main.jpg (full-screen still), film1-poster.jpg (cover art), film1-still1.jpg, film1-still2.jpg   (same for film2, film3, film4)   films page
-cameraman.png is the timeline figure (already included)
-timeline-1.jpg ... timeline-4.jpg           timeline cone images
-YouTube IDs: edit data-yt="VIDEO_ID_1" etc. in work.html.
+EDITING THE SITE
+- All text, YouTube IDs, colours and image paths are in content.js. That is the only file you need for content changes.
+- Photos go in the images folder with the names used in content.js (missing files just show a grey box).
+- Keep index.html, work.html, timeline.html, style.css, script.js and render.js as they are unless changing the design.
+
+ADDING A FILM: copy a { ... } block in the films list in content.js and edit it. Film images are found by position:
+images/film1-main.jpg, film1-poster.jpg, film1-still1.jpg ... still6.jpg (film 2 uses film2-..., and so on). Missing stills are skipped.
