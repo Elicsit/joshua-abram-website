@@ -87,7 +87,7 @@ body.tlpage{background:var(--cream)}
 .cinema .frame{position:absolute;inset:0;background:#222}
 .cinema .info{position:absolute;z-index:2;left:32px;bottom:32px;width:min(560px,50vw);pointer-events:none}
 .cinema .deck h2{font-size:clamp(40px,7vw,104px)}
-.cinema .poster{position:absolute;z-index:2;right:32px;top:84px;width:clamp(110px,13vw,190px)}
+.cinema .poster{position:absolute;z-index:2;right:32px;top:84px;width:clamp(150px,17vw,260px)}
 .cinema .stills{position:absolute;z-index:2;right:32px;bottom:32px}
 .cinema .stills .ph,.cinema .poster{color:rgba(255,255,255,.7)}
 @media(max-width:800px){
