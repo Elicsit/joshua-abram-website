@@ -59,8 +59,6 @@ const SITE = {
       desc: "One or two lines about the film: the idea, his role, where it screened.", youtube: "RCric8o3CtY" },
     { title: "Film title 3", role: "Editor", year: "2025", meta: "Production company<br>2025, short film",
       desc: "One or two lines about the film: the idea, his role, where it screened.", youtube: "Ga9CwCGMDfo" },
-    { title: "Film title 4", role: "Director", year: "2024", meta: "Production company<br>2024, short film",
-      desc: "One or two lines about the film: the idea, his role, where it screened.", youtube: "VIDEO_ID_4" }
   ],
 
   /* TIMELINE PAGE, in order. Add or remove entries freely.
