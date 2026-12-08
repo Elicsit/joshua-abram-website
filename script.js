@@ -13,7 +13,8 @@ if(work){
   const decks=[...work.querySelectorAll('.deck')],stage=work.querySelector('.wstage'),B=document.body;
   const dots=document.createElement('div');dots.className='dots';decks.forEach(()=>dots.append(document.createElement('i')));stage.append(dots);
   const ctl=document.createElement('div');ctl.className='ctl';ctl.innerHTML='<span>Press Esc to go back</span><button>Close film</button>';
-  const hot=document.createElement('div');hot.className='hot';B.append(hot,ctl);
+  const hot=document.createElement('div');hot.className='hot';const shield=document.createElement('div');shield.className='shield';B.append(hot,shield,ctl);
+  ['mousemove','mousedown','touchstart'].forEach(ev=>shield.addEventListener(ev,()=>wake()));
   let hideT,idleT,rest=0;
   const wake=()=>{B.classList.remove('idle');clearTimeout(idleT);if(B.classList.contains('watching'))idleT=setTimeout(()=>B.classList.add('idle'),2000)};
   addEventListener('mousemove',wake);
@@ -36,7 +37,7 @@ if(work){
     addEventListener('load',()=>show(0));
     d.querySelector('.yt').href='https://www.youtube.com/watch?v='+id;
     const play=()=>{if(!ok||d.classList.contains('playing'))return;d.classList.add('playing');B.classList.add('watching');
-      const x=document.createElement('iframe');x.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';x.allow='autoplay; encrypted-media; fullscreen';x.allowFullscreen=true;x.title='Film';f.append(x);showCtl()};
+      const x=document.createElement('iframe');x.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';x.allow='autoplay; encrypted-media; fullscreen';x.allowFullscreen=true;x.setAttribute('aria-label','Film');f.append(x);showCtl()};
     d.querySelectorAll('.watch,.poster,.frame').forEach(e=>e.addEventListener('click',play));
   });
   setInterval(()=>{if(rest){rest=0;return}const d=decks.find(x=>x.classList.contains('on'));if(d&&!d.classList.contains('playing'))d._next()},4000);
