@@ -41,7 +41,15 @@ if(work){
     d.querySelectorAll('.watch,.poster,.frame').forEach(e=>e.addEventListener('click',play));
   });
   setInterval(()=>{if(rest){rest=0;return}const d=decks.find(x=>x.classList.contains('on'));if(d&&!d.classList.contains('playing'))d._next()},4000);
-  scrub(work,decks,stop,k=>[...dots.children].forEach((e,i)=>e.classList.toggle('on',i===k)));
+  const dotsOn=k=>[...dots.children].forEach((e,i)=>e.classList.toggle('on',i===k));
+  if(matchMedia('(pointer:coarse)').matches){
+    // touch screens: no scrolling, one swipe moves exactly one film
+    B.classList.add('paged');let idx=0,y0=0;
+    const go=k=>{idx=Math.max(0,Math.min(decks.length-1,k));decks.forEach((e,i)=>{e.classList.toggle('on',i===idx);if(i!==idx)stop(e)});dotsOn(idx)};
+    go(0);
+    stage.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+    stage.addEventListener('touchend',e=>{if(B.classList.contains('watching'))return;const dy=y0-e.changedTouches[0].clientY;if(Math.abs(dy)>50)go(idx+(dy>0?1:-1))},{passive:true});
+  }else scrub(work,decks,stop,dotsOn);
 }
 // TIMELINE
 const tl=document.querySelector('.tl');

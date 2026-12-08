@@ -75,7 +75,7 @@ body.tlpage{background:var(--cream)}
 .info{grid-column:1;grid-row:1}
 .deck h2{font-size:clamp(28px,3.4vw,52px);font-weight:600;letter-spacing:-.04em;line-height:.95;margin-bottom:16px}
 .deck .m,.deck .d{font-size:13px;margin-bottom:12px;max-width:36ch}
-.poster{grid-column:1;grid-row:2;width:clamp(100px,11vw,150px);aspect-ratio:2/3;align-self:end}
+.poster{grid-column:1;grid-row:2;width:clamp(100px,11vw,150px);aspect-ratio:9/16;align-self:end}
 .frame{grid-column:2;grid-row:1;position:relative;cursor:pointer;min-height:0}
 .stills{grid-column:2;grid-row:2;align-self:end;display:flex;gap:12px}
 .stills .ph{width:clamp(90px,10vw,140px);aspect-ratio:3/2;cursor:pointer}
@@ -126,3 +126,25 @@ body:not(.watching) .ctl{display:none}
 body.watching.idle,body.watching.idle *{cursor:none!important}
 .shield{display:none;position:fixed;inset:0 0 90px 0;z-index:19}
 body.watching.idle .shield{display:block;cursor:none}
+
+/* poster is 9:16; dynamic viewport height so mobile browser bars don't cut the layout */
+.wstage,.stage{height:100dvh}.slide{min-height:100dvh}
+html,body{overflow-x:clip}
+.row b,.row span{overflow-wrap:anywhere}.two>*{min-width:0}
+/* phone-style paging on touch screens: one swipe = one film, no scrolling or momentum */
+body.paged{overflow:hidden;overscroll-behavior:none}
+.paged .work{height:100vh;height:100dvh}.paged .wstage{touch-action:none}
+/* mobile (placed last so it beats the desktop rules above) */
+@media(max-width:800px){
+ .slide{padding:76px 18px 16px}.sb{padding:32px 0 40px}.hero{height:36vh}
+ .two{grid-template-columns:1fr;gap:28px}.two .ph{max-height:50vh}
+ .row{grid-template-columns:1fr;gap:4px;padding:18px 8px}.row span:last-child{text-align:left}
+ .nav div{gap:16px}
+ /* timeline: scene on top (camera + image cone), caption underneath */
+ .tgl{display:none}
+ .tlpage .pic{inset:0 0 36% 0}
+ .tlpage .cam{top:calc(32% - var(--cw)*.16)}
+ .tlpage.over .pic::after{display:none}
+ .tlpage.over .txt,.tlpage.side .txt{left:6vw;right:6vw;top:auto;bottom:5vh;width:auto;transform:none;color:var(--ink)}
+ .tlpage .txt h3{font-size:24px}
+}
